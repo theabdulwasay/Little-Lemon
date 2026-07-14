@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Little Lemon - {{ item.name }}{% endblock %}
+{% block content %}
+    <article class="item-detail">
+        <a class="back-link" href="{% url 'menu' %}">&laquo; Back to Menu</a>
+        <div class="item-detail-card">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+            {% endif %}
+            <div class="item-summary">
+                <h1>{{ item.name }}</h1>
+                <p class="item-price">${{ item.price }}</p>
+                <p class="item-description">{{ item.description }}</p>
+                <a class="button button-secondary" href="{% url 'book' %}">Book a Table</a>
+            </div>
+        </div>
+    </article>
+{% endblock %}

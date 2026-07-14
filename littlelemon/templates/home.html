@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Little Lemon - Home{% endblock %}
+{% block content %}
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Chicago</p>
+            <h1>Authentic Mediterranean Flavors</h1>
+            <p>Little Lemon brings family recipes and fresh ingredients together in a warm, welcoming dining experience.</p>
+            <div class="hero-buttons">
+                <a class="button" href="{% url 'menu' %}">View Menu</a>
+                <a class="button button-secondary" href="{% url 'book' %}">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="section-heading">
+            <h2>Featured dishes</h2>
+            <p>Try some of our favorite items from the menu.</p>
+        </div>
+
+        <div class="featured-grid">
+            {% for item in featured_items %}
+                <article class="featured-card">
+                    <a href="{% url 'menu_item' item.pk %}">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                        {% endif %}
+                        <div class="card-content">
+                            <h3>{{ item.name }}</h3>
+                            <p>{{ item.description|truncatechars:80 }}</p>
+                            <p class="item-price">${{ item.price }}</p>
+                        </div>
+                    </a>
+                </article>
+            {% empty %}
+                <p>Our menu is being prepared — check back soon.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="about-preview">
+        <div>
+            <h2>Why Little Lemon?</h2>
+            <p>Our kitchen creates bright, flavorful plates inspired by Mediterranean favorites and served with care.</p>
+        </div>
+        <div class="about-actions">
+            <a class="button button-secondary" href="{% url 'about' %}">Learn More</a>
+        </div>
+    </section>
+{% endblock %}

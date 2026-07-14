@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Little Lemon - Book a Table{% endblock %}
+{% block content %}
+    <section class="booking-page">
+        <div class="booking-intro">
+            <h1>Book a Table</h1>
+            <p>Reserve your seat with our easy booking form. We are ready to welcome you with warm hospitality and fresh Mediterranean flavors.</p>
+        </div>
+
+        <div class="booking-form-card">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="form-errors">
+                    {% if form.non_field_errors %}
+                        <div class="error-banner">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-grid">
+                    <label for="id_full_name">{{ form.full_name.label }}</label>
+                    {{ form.full_name }}
+                    {% if form.full_name.errors %}
+                        <div class="field-error">{{ form.full_name.errors }}</div>
+                    {% endif %}
+
+                    <label for="id_email">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="field-error">{{ form.email.errors }}</div>
+                    {% endif %}
+
+                    <label for="id_phone">{{ form.phone.label }}</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}
+                        <div class="field-error">{{ form.phone.errors }}</div>
+                    {% endif %}
+
+                    <label for="id_booking_date">{{ form.booking_date.label }}</label>
+                    {{ form.booking_date }}
+                    {% if form.booking_date.errors %}
+                        <div class="field-error">{{ form.booking_date.errors }}</div>
+                    {% endif %}
+
+                    <label for="id_booking_time">{{ form.booking_time.label }}</label>
+                    {{ form.booking_time }}
+                    {% if form.booking_time.errors %}
+                        <div class="field-error">{{ form.booking_time.errors }}</div>
+                    {% endif %}
+
+                    <label for="id_party_size">{{ form.party_size.label }}</label>
+                    {{ form.party_size }}
+                    {% if form.party_size.errors %}
+                        <div class="field-error">{{ form.party_size.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_notes">{{ form.notes.label }}</label>
+                    {{ form.notes }}
+                    {% if form.notes.errors %}
+                        <div class="field-error">{{ form.notes.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button class="button" type="submit">Submit booking request</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

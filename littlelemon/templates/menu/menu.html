@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Little Lemon - Menu{% endblock %}
+{% block content %}
+    <section class="menu-hero">
+        <div>
+            <h1>Our Menu</h1>
+            <p>Discover fresh, flavorful dishes prepared with Mediterranean ingredients and a modern touch.</p>
+        </div>
+    </section>
+
+    <section class="menu-grid">
+        {% for item in menu_items %}
+            <article class="menu-card">
+                <a href="{% url 'menu_item' item.pk %}">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <div>
+                            <h2>{{ item.name }}</h2>
+                            <p>{{ item.description|truncatechars:130 }}</p>
+                        </div>
+                        <span class="item-price">${{ item.price }}</span>
+                    </div>
+                </a>
+            </article>
+        {% empty %}
+            <p>No menu items available yet.</p>
+        {% endfor %}
+    </section>
+{% endblock %}
